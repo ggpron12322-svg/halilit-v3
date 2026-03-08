@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>חלילית – The Stage is Yours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:     #0c0c0c;
+  --ink:       #1a1a1a;
+  --dark:      #242424;
+  --mid-dark:  #3a3a3a;
+  --mid:       #767676;
+  --light:     #b0b0b0;
+  --divider:   #e8e8e8;
+  --surface:   #f7f7f7;
+  --white:     #ffffff;
+  --accent:    #1a1a1a;   /* accent = black */
+  --green:     #1e6e3e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Heebo',sans-serif;background:var(--white);color:var(--ink);direction:rtl;overflow-x:hidden;}
+
+/* ── NOISE ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.35;
+}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--divider);
+  box-shadow:0 1px 12px rgba(0,0,0,0.06);
+}
+.header-inner{
+  display:flex;align-items:center;gap:28px;
+  padding:0 52px;height:68px;
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:700;
+  color:var(--black);
+  text-decoration:none;
+  display:flex;align-items:center;gap:8px;
+  flex-shrink:0;
+}
+.logo-dot{
+  width:7px;height:7px;
+  background:var(--black);
+  border-radius:50%;
+}
+.search-wrap{flex:1;max-width:500px;position:relative;}
+.search-wrap input{
+  width:100%;
+  background:var(--surface);
+  border:1.5px solid var(--divider);
+  border-radius:10px;
+  padding:10px 46px 10px 18px;
+  font-family:'Heebo',sans-serif;font-size:14px;
+  color:var(--ink);outline:none;
+  transition:border-color .2s,box-shadow .2s;direction:rtl;
+}
+.search-wrap input::placeholder{color:var(--light);}
+.search-wrap input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,0.07);}
+.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--light);font-size:16px;pointer-events:none;}
+nav{display:flex;gap:2px;margin-right:auto;}
+nav a{
+  padding:8px 14px;
+  font-size:13px;font-weight:600;letter-spacing:.04em;
+  color:var(--mid);text-decoration:none;
+  border-radius:8px;transition:all .18s;white-space:nowrap;
+}
+nav a:hover{color:var(--ink);background:var(--surface);}
+nav a.hot{color:var(--ink);background:var(--surface);}
+.h-actions{display:flex;gap:10px;align-items:center;}
+.h-icon{
+  width:38px;height:38px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:9px;background:var(--surface);
+  border:1.5px solid var(--divider);
+  color:var(--mid);font-size:16px;cursor:pointer;
+  text-decoration:none;transition:all .18s;position:relative;
+}
+.h-icon:hover{color:var(--ink);border-color:var(--mid-dark);}
+.cart-count{
+  position:absolute;top:-5px;left:-5px;
+  width:17px;height:17px;background:var(--ink);color:#fff;
+  font-size:9px;font-weight:700;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid #fff;
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  height:100vh;min-height:680px;
+  display:flex;align-items:center;
+  overflow:hidden;
+  background:#0c0c0c;
+  margin-top:68px;
+}
+/* Grid lines */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 70%);
+}
+/* Subtle radial glow */
+.hero-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 55% 70% at 25% 50%,rgba(255,255,255,0.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+/* Light beam */
+.beam{
+  position:absolute;bottom:0;left:28%;
+  width:180px;height:65%;
+  background:linear-gradient(to top,rgba(255,255,255,0.07),transparent);
+  filter:blur(32px);
+  transform-origin:bottom center;
+  animation:beamSway 9s ease-in-out infinite;
+}
+.beam2{left:58%;height:50%;width:100px;animation:beamSway 13s ease-in-out infinite reverse;opacity:.5;}
+@keyframes beamSway{0%,100%{transform:rotate(-7deg);}50%{transform:rotate(7deg);}}
+.shape-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.07);
+  animation:floatRing 14s ease-in-out infinite;
+}
+.r1{width:320px;height:320px;top:8%;right:4%;animation-delay:0s;}
+.r2{width:180px;height:180px;top:55%;right:22%;animation-delay:-5s;opacity:.5;}
+.r3{width:90px;height:90px;top:25%;left:12%;animation-delay:-9s;opacity:.4;}
+@keyframes floatRing{0%,100%{transform:translateY(0) rotate(0deg);}40%{transform:translateY(-18px) rotate(4deg);}70%{transform:translateY(9px) rotate(-3deg);}}
+
+/* Hero content */
+.hero-content{
+  position:relative;z-index:10;
+  padding:0 76px;max-width:680px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);margin-bottom:26px;
+  opacity:0;animation:fadeUp .7s .2s forwards;
+}
+.hero-eyebrow::before{content:'';width:26px;height:1px;background:rgba(255,255,255,0.4);}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,6.5vw,90px);
+  line-height:1.06;font-weight:700;
+  color:#fff;margin-bottom:24px;
+  opacity:0;animation:fadeUp .7s .38s forwards;
+}
+.hero-title em{
+  font-style:italic;font-weight:400;
+  color:rgba(255,255,255,0.7);
+}
+.hero-sub{
+  font-size:17px;font-weight:300;
+  color:rgba(255,255,255,0.5);
+  line-height:1.75;max-width:460px;
+  margin-bottom:44px;
+  opacity:0;animation:fadeUp .7s .52s forwards;
+}
+.hero-ctas{
+  display:flex;gap:14px;align-items:center;
+  opacity:0;animation:fadeUp .7s .66s forwards;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 34px;
+  background:#fff;color:var(--black);
+  font-family:'Heebo',sans-serif;font-size:15px;font-weight:700;
+  border-radius:12px;text-decoration:none;border:none;cursor:pointer;
+  transition:all .22s;
+  box-shadow:0 6px 24px rgba(0,0,0,0.3);
+}
+.btn-primary:hover{background:#f0f0f0;transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,0.4);}
+.btn-ghost-white{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:15px 26px;
+  background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);
+  font-family:'Heebo',sans-serif;font-size:14px;font-weight:500;
+  border-radius:12px;text-decoration:none;cursor:pointer;
+  border:1px solid rgba(255,255,255,0.15);transition:all .2s;
+}
+.btn-ghost-white:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.3);}
+.hero-stats{
+  display:flex;gap:44px;margin-top:52px;padding-top:28px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  opacity:0;animation:fadeUp .7s .8s forwards;
+}
+.stat-n{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#fff;line-height:1;}
+.stat-l{font-size:11px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:.1em;margin-top:4px;}
+
+/* Floating product cards on right side */
+.hero-visual{
+  position:absolute;left:0;top:0;bottom:0;width:44%;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+  opacity:0;animation:fadeIn 1s .6s forwards;
+}
+.float-card{
+  position:absolute;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  border-radius:16px;
+  overflow:hidden;
+  animation:floatCard 7s ease-in-out infinite;
+  pointer-events:auto;cursor:pointer;
+  transition:border-color .2s;
+}
+.float-card:hover{border-color:rgba(255,255,255,0.3);}
+.float-card img{width:100%;height:100%;object-fit:contain;padding:12px;background:rgba(255,255,255,0.04);}
+.float-card .fc-label{padding:10px 14px;background:rgba(0,0,0,0.4);}
+.float-card .fc-brand{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);}
+.float-card .fc-name{font-size:12px;font-weight:600;color:#fff;margin-top:2px;line-height:1.3;}
+.float-card .fc-price{font-size:13px;font-weight:700;color:#fff;margin-top:4px;}
+.fc1{width:170px;height:200px;top:12%;right:8%;animation-delay:0s;}
+.fc2{width:200px;height:230px;top:42%;left:5%;animation-delay:-3.5s;}
+.fc3{width:155px;height:185px;bottom:10%;right:2%;animation-delay:-6s;}
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:36px;right:76px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeIn .8s 1.4s forwards;
+}
+.scroll-hint span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);writing-mode:vertical-rl;}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,rgba(255,255,255,.2),transparent);position:relative;overflow:hidden;}
+.scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:rgba(255,255,255,.6);animation:scrollDrop 2.2s ease-in-out infinite;}
+@keyframes scrollDrop{from{top:-100%;}to{top:100%;}}
+
+/* ── BRAND STRIP ── */
+.brand-strip{
+  background:var(--ink);
+  border-top:none;border-bottom:1px solid rgba(255,255,255,0.08);
+  padding:0;overflow:hidden;
+}
+.brand-inner{display:inline-flex;animation:marquee 26s linear infinite;padding:14px 0;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.brand-item{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0 40px;
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);white-space:nowrap;
+}
+.brand-item .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.25);flex-shrink:0;}
+
+/* ── SECTIONS COMMON ── */
+.section{padding:80px 56px;}
+.section-alt{background:var(--surface);}
+.sec-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-eyebrow::before{content:'';width:22px;height:1px;background:var(--mid);}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,3.2vw,48px);
+  font-weight:700;color:var(--black);
+  line-height:1.12;letter-spacing:-.02em;
+}
+.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;}
+.sec-link{
+  font-size:13px;font-weight:600;color:var(--mid);
+  text-decoration:none;display:flex;align-items:center;gap:5px;
+  border-bottom:1.5px solid var(--divider);padding-bottom:2px;
+  transition:all .2s;white-space:nowrap;
+}
+.sec-link:hover{color:var(--ink);border-bottom-color:var(--mid);}
+
+/* ── BUNDLES ── */
+.bundles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.bundle-card{
+  background:var(--white);
+  border:1.5px solid var(--divider);
+  border-radius:20px;overflow:hidden;cursor:pointer;
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+  position:relative;
+}
+.bundle-card:hover{transform:translateY(-6px);box-shadow:0 22px 56px rgba(0,0,0,0.1);border-color:var(--mid-dark);}
+.bundle-card.featured{border-color:var(--ink);box-shadow:0 4px 24px rgba(0,0,0,0.1);}
+.feat-badge{
+  position:absolute;top:14px;right:14px;
+  background:var(--ink);color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.08em;
+  padding:5px 13px;border-radius:20px;z-index:2;
+}
+/* Bundle image area – real product photo */
+.bundle-img-wrap{
+  height:210px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);
+  position:relative;overflow:hidden;
+}
+.bundle-img-wrap img{
+  max-width:85%;max-height:85%;
+  object-fit:contain;
+  transition:transform .4s;
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,0.12));
+}
+.bundle-card:hover .bundle-img-wrap img{transform:scale(1.05);}
+.bundle-body{padding:24px;}
+.bun-cat{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);margin-bottom:8px;}
+.bun-name{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--black);margin-bottom:6px;}
+.bun-desc{font-size:13px;color:var(--mid);line-height:1.65;margin-bottom:18px;}
+.bun-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+.bun-tag{font-size:11px;padding:4px 10px;background:var(--surface);border:1px solid var(--divider);border-radius:20px;color:var(--mid);font-weight:500;}
+.bun-footer{display:flex;align-items:center;justify-content:space-between;}
+.bun-price-g{text-align:right;}
+.bun-orig{font-size:12px;color:var(--light);text-decoration:line-through;}
+.bun-price{font-size:26px;font-weight:700;color:var(--black);line-height:1;}
+.bun-save{font-size:11px;font-weight:700;color:var(--green);margin-top:2px;}
+.btn-add{
+  padding:11px 22px;background:var(--ink);color:#fff;
+  border:none;border-radius:10px;font-family:'Heebo',sans-serif;
+  font-size:13px;font-weight:700;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+}
+.btn-add:hover{background:var(--dark);transform:translateY(-1px);}
+
+/* ── PRODUCTS GRID ── */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.prod-card{
+  background:var(--white);border:1.5px solid var(--divider);
+  border-radius:16px;overflow:hidden;cursor:pointer;
+  transition:all .26s;position:relative;
+}
+.prod-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.1);border-color:var(--mid);}
+.prod-img{
+  height:190px;display:flex;align-items:center;justify-content:center;
+  background:var(--surface);position:relative;overflow:hidden;
+  padding:16px;
+}
+.prod-img img{
+  max-width:100%;max-height:100%;object-fit:contain;
+  transition:transform .35s;
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+}
+.prod-card:hover .prod-img img{transform:scale(1.06);}
+.prod-badge{
+  position:absolute;top:10px;right:10px;
+  font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;
+  letter-spacing:.05em;
+}
+.badge-new{background:#e6f4ec;color:var(--green);}
+.badge-sale{background:#f0f0f0;color:var(--ink);}
+.badge-hit{background:var(--ink);color:#fff;}
+.wish-btn{
+  position:absolute;top:10px;left:10px;
+  width:30px;height:30px;
+  background:rgba(255,255,255,0.85);border-radius:50%;border:none;cursor:pointer;
+  font-size:14px;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(4px);transition:all .2s;
+}
+.wish-btn:hover{background:#fff;transform:scale(1.1);}
+.prod-body{padding:16px;}
+.prod-brand{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:4px;}
+.prod-name{font-size:14px;font-weight:600;color:var(--black);margin-bottom:5px;line-height:1.35;}
+.prod-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+.prod-price{font-size:18px;font-weight:700;color:var(--black);}
+.prod-orig{font-size:11px;color:var(--light);text-decoration:line-through;margin-top:1px;}
+.prod-add{
+  width:34px;height:34px;background:var(--ink);color:#fff;
+  border:none;border-radius:50%;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;flex-shrink:0;
+}
+.prod-add:hover{background:var(--mid-dark);transform:scale(1.1);}
+
+/* ── ARTISTS ── */
+.artists-layout{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:start;}
+.artists-left p{font-size:15px;color:var(--mid);line-height:1.75;max-width:320px;margin:18px 0 28px;}
+.brand-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  padding:7px 16px;border:1.5px solid var(--divider);border-radius:50px;
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--mid);cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--ink);color:var(--ink);}
+.reviews-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.rev-card{
+  background:var(--white);border:1.5px solid var(--divider);
+  border-radius:16px;padding:22px;
+  transition:all .22s;cursor:pointer;
+}
+.rev-card:hover{border-color:var(--mid);box-shadow:0 8px 28px rgba(0,0,0,0.07);transform:translateY(-2px);}
+.rev-card.large{grid-row:span 2;display:flex;flex-direction:column;}
+.rev-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.rev-avatar{
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  background:var(--surface);border:1.5px solid var(--divider);flex-shrink:0;
+}
+.rev-name{font-size:15px;font-weight:700;color:var(--black);}
+.rev-role{font-size:12px;color:var(--mid);margin-top:2px;}
+.stars{color:#c9a84c;font-size:12px;margin-bottom:10px;}
+.rev-text{font-size:13px;color:var(--mid);line-height:1.7;font-style:italic;flex:1;}
+.rev-gear{margin-top:16px;padding-top:16px;border-top:1px solid var(--divider);}
+.rev-gear-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--light);margin-bottom:8px;}
+.rev-gear-item{font-size:12px;color:var(--mid);margin-bottom:5px;padding-right:12px;position:relative;}
+.rev-gear-item::before{content:'';position:absolute;right:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--mid);}
+
+/* ── SUBSCRIPTION ── */
+.sub-section{
+  background:var(--black);
+  padding:80px 56px;position:relative;overflow:hidden;
+}
+.sub-section::before{
+  content:'';position:absolute;top:-140px;right:-80px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(255,255,255,0.03) 0%,transparent 65%);
+  pointer-events:none;
+}
+.sub-layout{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center;}
+.sub-text .sec-eyebrow{color:rgba(255,255,255,0.35);}
+.sub-text .sec-eyebrow::before{background:rgba(255,255,255,0.3);}
+.sub-text .sec-title{color:#fff;}
+.sub-text p{font-size:15px;color:rgba(255,255,255,0.45);line-height:1.75;max-width:460px;margin:18px 0 32px;font-weight:300;}
+.plans-row{display:flex;gap:14px;}
+.plan-card{
+  width:158px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:18px;padding:22px 18px;
+  text-align:center;cursor:pointer;transition:all .28s;
+}
+.plan-card:hover,.plan-card.active{
+  background:rgba(255,255,255,0.08);
+  border-color:rgba(255,255,255,0.4);
+  box-shadow:0 0 32px rgba(255,255,255,0.05);
+}
+.plan-name{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:12px;}
+.plan-price{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#fff;line-height:1;}
+.plan-period{font-size:11px;color:rgba(255,255,255,0.3);margin:4px 0 16px;}
+.plan-feats{list-style:none;text-align:right;}
+.plan-feat{font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:6px;display:flex;align-items:flex-start;gap:6px;}
+.plan-feat::before{content:'✓';color:rgba(255,255,255,0.6);font-weight:700;font-size:10px;flex-shrink:0;margin-top:1px;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black);
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding:36px 56px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+}
+.f-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:8px;}
+.f-copy{font-size:12px;color:rgba(255,255,255,.2);text-align:center;}
+.f-links{display:flex;gap:20px;}
+.f-links a{font-size:12px;color:rgba(255,255,255,.2);text-decoration:none;transition:color .2s;}
+.f-links a:hover{color:rgba(255,255,255,.6);}
+</style>
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">חלילית <span class="logo-dot"></span></a>
+
+    <div class="search-wrap">
+      <input type="text" placeholder="מה הלהיט הבא שלך? חפש כלים, מותגים, ציוד…">
+      <span class="search-icon">⌕</span>
+    </div>
+
+    <nav>
+      <a href="#">כלי נגינה</a>
+      <a href="#">הגברה</a>
+      <a href="#">סאונד ואולפן</a>
+      <a href="#">פודקאסט</a>
+      <a href="#">קלידים</a>
+      <a href="#">תופים</a>
+      <a href="#" class="hot">🔥 מחירי כסאח</a>
+    </nav>
+
+    <div class="h-actions">
+      <a href="#" class="h-icon">♡</a>
+      <a href="#" class="h-icon" style="position:relative;">
+        🛒
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="beam"></div>
+  <div class="beam beam2"></div>
+  <div class="shape-ring r1"></div>
+  <div class="shape-ring r2"></div>
+  <div class="shape-ring r3"></div>
+
+  <!-- Left text -->
+  <div class="hero-content">
+    <div class="hero-eyebrow">The Stage is Yours — מאז 1941</div>
+    <h1 class="hero-title">
+      ליצור.<br>
+      <em>להופיע.</em><br>
+      להתרגש.
+    </h1>
+    <p class="hero-sub">
+      84 שנות מקצועיות. Roland, Nord, KRK, ADAM Audio ועוד 200 מותגים.
+      הציוד של האמנים הגדולים — עכשיו בחנות הדיגיטלית שלנו.
+    </p>
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary">לחנות הדיגיטלית ←</a>
+      <a href="#" class="btn-ghost-white">צפה בחבילות Premium</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">84+</div><div class="stat-l">שנות ניסיון</div></div>
+      <div><div class="stat-n">50K+</div><div class="stat-l">לקוחות</div></div>
+      <div><div class="stat-n">200+</div><div class="stat-l">מותגים</div></div>
+      <div><div class="stat-n">12</div><div class="stat-l">סניפים</div></div>
+    </div>
+  </div>
+
+  <!-- Floating product cards with REAL images -->
+  <div class="hero-visual">
+    <div class="float-card fc1">
+      <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/16688086/show/c9d5c81e769acfb9f604a388080d447e.jpg" alt="Nord Piano 6">
+      <div class="fc-label">
+        <div class="fc-brand">Nord</div>
+        <div class="fc-name">Nord Piano 6 88</div>
+        <div class="fc-price">₪16,200</div>
+      </div>
+    </div>
+    <div class="float-card fc2">
+      <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/14996485/show/98fe5c415248ea6c520673d369fe4398.jpg" alt="KRK Rokit 8">
+      <div class="fc-label">
+        <div class="fc-brand">KRK</div>
+        <div class="fc-name">Rokit 8 G5 Monitor</div>
+        <div class="fc-price">₪1,317</div>
+      </div>
+    </div>
+    <div class="float-card fc3">
+      <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/18595070/show/6d4a1aa9c939c1ff21d38f994a19c397.jpg" alt="Roland TD5">
+      <div class="fc-label">
+        <div class="fc-brand">Roland</div>
+        <div class="fc-name">TD-5 V-Drums</div>
+        <div class="fc-price">₪12,495</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════ BRAND STRIP ════ -->
+<div class="brand-strip">
+  <div class="brand-inner">
+    <span class="brand-item"><span class="dot"></span>ROLAND</span>
+    <span class="brand-item"><span class="dot"></span>NORD</span>
+    <span class="brand-item"><span class="dot"></span>KRK</span>
+    <span class="brand-item"><span class="dot"></span>ADAM AUDIO</span>
+    <span class="brand-item"><span class="dot"></span>EVE AUDIO</span>
+    <span class="brand-item"><span class="dot"></span>AKAI</span>
+    <span class="brand-item"><span class="dot"></span>NOVATION</span>
+    <span class="brand-item"><span class="dot"></span>ALLEN & HEATH</span>
+    <span class="brand-item"><span class="dot"></span>WARM AUDIO</span>
+    <span class="brand-item"><span class="dot"></span>SEQUENTIAL</span>
+    <span class="brand-item"><span class="dot"></span>OBERHEIM</span>
+    <span class="brand-item"><span class="dot"></span>M-AUDIO</span>
+    <span class="brand-item"><span class="dot"></span>ON STAGE</span>
+    <span class="brand-item"><span class="dot"></span>MUSIC LIVE</span>
+    <span class="brand-item"><span class="dot"></span>MOOG</span>
+    <span class="brand-item"><span class="dot"></span>PEARL</span>
+    <span class="brand-item"><span class="dot"></span>ROLAND</span>
+    <span class="brand-item"><span class="dot"></span>NORD</span>
+    <span class="brand-item"><span class="dot"></span>KRK</span>
+    <span class="brand-item"><span class="dot"></span>ADAM AUDIO</span>
+    <span class="brand-item"><span class="dot"></span>EVE AUDIO</span>
+    <span class="brand-item"><span class="dot"></span>AKAI</span>
+    <span class="brand-item"><span class="dot"></span>NOVATION</span>
+    <span class="brand-item"><span class="dot"></span>ALLEN & HEATH</span>
+    <span class="brand-item"><span class="dot"></span>WARM AUDIO</span>
+    <span class="brand-item"><span class="dot"></span>SEQUENTIAL</span>
+    <span class="brand-item"><span class="dot"></span>OBERHEIM</span>
+    <span class="brand-item"><span class="dot"></span>M-AUDIO</span>
+  </div>
+</div>
+
+<!-- ════ SMART BUNDLES ════ -->
+<section class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-eyebrow">Smart Bundles</div>
+      <h2 class="sec-title">חבילות שנבנו למקצוענים</h2>
+    </div>
+    <a href="#" class="sec-link">כל החבילות ←</a>
+  </div>
+
+  <div class="bundles-grid">
+
+    <!-- Bundle 1 — Podcast (real KRK image) -->
+    <div class="bundle-card featured">
+      <span class="feat-badge">הכי נמכר</span>
+      <div class="bundle-img-wrap">
+        <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/16412821/show/202903375c528ac87476af7791472b7f.jpg" alt="KRK Rokit 5 G5">
+      </div>
+      <div class="bundle-body">
+        <div class="bun-cat">● Studio Monitoring</div>
+        <div class="bun-name">The Studio Monitor Bundle</div>
+        <div class="bun-desc">זוג מוניטורים KRK, ממשק M-Audio ואוזניות Austrian Audio — אולפן ביתי שלם.</div>
+        <div class="bun-tags">
+          <span class="bun-tag">KRK Rokit 5 G5 × 2</span>
+          <span class="bun-tag">M-Audio Air 192|6</span>
+          <span class="bun-tag">Austrian Audio Hi-X18</span>
+        </div>
+        <div class="bun-footer">
+          <div class="bun-price-g">
+            <div class="bun-orig">₪4,200</div>
+            <div class="bun-price">₪3,490</div>
+            <div class="bun-save">✓ חיסכון ₪710</div>
+          </div>
+          <button class="btn-add">הוסף לסל →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bundle 2 — Nord Keys (real Nord image) -->
+    <div class="bundle-card">
+      <div class="bundle-img-wrap">
+        <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/16676050/show/a021a933a953eb9fa9d9efec8fb4e163.jpg" alt="Nord Piano 6 73">
+      </div>
+      <div class="bundle-body">
+        <div class="bun-cat">● Keys & Piano</div>
+        <div class="bun-name">The Nord Stage Kit</div>
+        <div class="bun-desc">Nord Piano 6, Stand מקצועי On Stage ועמד תווים — כל מה שצריך לנגינה בבית ועל הבמה.</div>
+        <div class="bun-tags">
+          <span class="bun-tag">Nord Piano 6 73-key</span>
+          <span class="bun-tag">On Stage KS7350</span>
+          <span class="bun-tag">Pedal + כבלים</span>
+        </div>
+        <div class="bun-footer">
+          <div class="bun-price-g">
+            <div class="bun-orig">₪16,500</div>
+            <div class="bun-price">₪15,490</div>
+            <div class="bun-save">✓ חיסכון ₪1,010</div>
+          </div>
+          <button class="btn-add">הוסף לסל →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bundle 3 — Roland Drums (real image) -->
+    <div class="bundle-card">
+      <div class="bundle-img-wrap">
+        <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/18595070/show/6d4a1aa9c939c1ff21d38f994a19c397.jpg" alt="Roland TD5">
+      </div>
+      <div class="bundle-body">
+        <div class="bun-cat">● Electronic Drums</div>
+        <div class="bun-name">The Silent Drummer Kit</div>
+        <div class="bun-desc">Roland V-Drums לחדר, אוזניות מוניטור ומצעית שקטה — לנגן כמה שרוצים, בלי שכנים.</div>
+        <div class="bun-tags">
+          <span class="bun-tag">Roland TD-5 V-Drums</span>
+          <span class="bun-tag">Roland Noise Eaters</span>
+          <span class="bun-tag">Austrian Audio Hi-X18</span>
+        </div>
+        <div class="bun-footer">
+          <div class="bun-price-g">
+            <div class="bun-orig">₪13,800</div>
+            <div class="bun-price">₪12,490</div>
+            <div class="bun-save">✓ חיסכון ₪1,310</div>
+          </div>
+          <button class="btn-add">הוסף לסל →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ FEATURED PRODUCTS ════ -->
+<section class="section section-alt">
+  <div class="sec-header">
+    <div>
+      <div class="sec-eyebrow">Best Sellers</div>
+      <h2 class="sec-title">הבחירות של הלקוחות</h2>
+    </div>
+    <a href="#" class="sec-link">כל המוצרים ←</a>
+  </div>
+
+  <div class="products-grid">
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/180414/original/74185c366659099f427c9f9185f6dcf1.png?1496571411" alt="Roland TR-1000">
+        <span class="prod-badge badge-hit">Hit</span>
+        <button class="wish-btn">♡</button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-brand">Roland</div>
+        <div class="prod-name">TR-1000 Beat Machine</div>
+        <div class="prod-footer">
+          <div><div class="prod-price">₪12,277</div></div>
+          <button class="prod-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/9127477/show/82d35ca1b86fc33ec2f8627602e52377.jpg" alt="Nord Drum 3P">
+        <span class="prod-badge badge-new">חדש</span>
+        <button class="wish-btn">♡</button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-brand">Nord</div>
+        <div class="prod-name">Nord Drum 3P</div>
+        <div class="prod-footer">
+          <div><div class="prod-price">₪3,096</div></div>
+          <button class="prod-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/14431830/show/fe73ae637574d4eb0d77c9ab0e9a4447.jpg" alt="KRK Rokit 7">
+        <span class="prod-badge badge-sale">מבצע</span>
+        <button class="wish-btn">♡</button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-brand">KRK</div>
+        <div class="prod-name">Rokit 7 G5 Monitor</div>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-price">₪1,110</div>
+            <div class="prod-orig">₪1,350</div>
+          </div>
+          <button class="prod-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://d3m9l0v76dty0.cloudfront.net/system/photos/987911/original/d7cbf852d82f3b78e906f4de4ddd0f45.png?1772956821" alt="Nord Electro 6 HP">
+        <button class="wish-btn">♡</button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-brand">Nord</div>
+        <div class="prod-name">Electro 6 HP</div>
+        <div class="prod-footer">
+          <div><div class="prod-price">₪10,321</div></div>
+          <button class="prod-add">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ ARTIST APPROVED ════ -->
+<section class="section">
+  <div class="artists-layout">
+    <div class="artists-left">
+      <div class="sec-eyebrow">Artist Approved</div>
+      <h2 class="sec-title">הבחירה<br>של המקצוענים</h2>
+      <p>
+        המוזיקאים המובילים בישראל עובדים עם הציוד שמצאו בחלילית.
+        כי אנחנו לא מוכרים ציוד — אנחנו עוזרים לך להישמע טוב יותר.
+      </p>
+      <div class="brand-chips">
+        <span class="chip">ROLAND</span>
+        <span class="chip">NORD</span>
+        <span class="chip">KRK</span>
+        <span class="chip">AKAI</span>
+        <span class="chip">ADAM</span>
+        <span class="chip">NOVATION</span>
+        <span class="chip">WARM AUDIO</span>
+        <span class="chip">SEQUENTIAL</span>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="rev-card large">
+        <div class="rev-top">
+          <div class="rev-avatar">🎹</div>
+          <div>
+            <div class="rev-name">מיה כהן</div>
+            <div class="rev-role">פסנתרנית ומלחינה</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="rev-text">
+          "Nord Piano 6 שינה לי את כל חוויית הנגינה בבית. Sound מדהים, action מרגיש כמו פסנתר אקוסטי.
+          חלילית נתנו לי לנגן עליו שעה שלמה לפני שקניתי — לא מוצאים שירות כזה בשום מקום אחר בישראל."
+        </div>
+        <div class="rev-gear">
+          <div class="rev-gear-lbl">הציוד שלה</div>
+          <div class="rev-gear-item">Nord Piano 6 73-key</div>
+          <div class="rev-gear-item">KRK Rokit 7 G5 Monitors</div>
+          <div class="rev-gear-item">M-Audio Air 192|6 Interface</div>
+        </div>
+      </div>
+
+      <div class="rev-card">
+        <div class="rev-top">
+          <div class="rev-avatar">🥁</div>
+          <div>
+            <div class="rev-name">דניאל שמיר</div>
+            <div class="rev-role">מתופף | Studio & Live</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="rev-text">
+          "Roland V-Drums TD — ההמלצה של חלילית הייתה מדויקת. אפס רעש לשכנים, אין פשרות על הצליל."
+        </div>
+      </div>
+
+      <div class="rev-card">
+        <div class="rev-top">
+          <div class="rev-avatar">🎛️</div>
+          <div>
+            <div class="rev-name">אור לוי</div>
+            <div class="rev-role">Producer & DJ</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="rev-text">
+          "AKAI MPC + Novation — הצוות הסביר לי את כל ה-workflow. שירות אחר לגמרי."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SUBSCRIPTION ════ -->
+<section class="sub-section">
+  <div class="sub-layout">
+    <div class="sub-text">
+      <div class="sec-eyebrow">Halilit Membership</div>
+      <h2 class="sec-title">הצטרף למועדון<br>המוזיקאים</h2>
+      <p>
+        הנחות קבועות, קורסים דיגיטליים חודשיים, Workshop חי עם אמנים ישראלים,
+        ותמיכה טכנית מקצועית. כי לקנות ציוד זה רק ההתחלה.
+      </p>
+      <a href="#" class="btn-primary" style="display:inline-flex;">להצטרפות ←</a>
+    </div>
+    <div class="plans-row">
+      <div class="plan-card active">
+        <div class="plan-name">TUNE+</div>
+        <div class="plan-price">₪49</div>
+        <div class="plan-period">לחודש</div>
+        <ul class="plan-feats">
+          <li class="plan-feat">5% הנחה קבועה</li>
+          <li class="plan-feat">קורס חודשי</li>
+          <li class="plan-feat">ניוזלטר מומחה</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">MAESTRO</div>
+        <div class="plan-price">₪149</div>
+        <div class="plan-period">לחודש</div>
+        <ul class="plan-feats">
+          <li class="plan-feat">10% הנחה קבועה</li>
+          <li class="plan-feat">Workshop חי</li>
+          <li class="plan-feat">טיוניג שנתי</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">PRO</div>
+        <div class="plan-price">₪349</div>
+        <div class="plan-period">לחודש</div>
+        <ul class="plan-feats">
+          <li class="plan-feat">15% הנחה קבועה</li>
+          <li class="plan-feat">Account Manager</li>
+          <li class="plan-feat">משלוח חינם תמיד</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="f-logo">חלילית <span class="logo-dot" style="background:rgba(255,255,255,.3);"></span></div>
+  <div class="f-copy">© 2025 P. Greenspoon & Sons Ltd. | נוסדה 1941 | info@halilit.com | 03-6822917</div>
+  <div class="f-links">
+    <a href="#">אודות</a>
+    <a href="#">סניפים</a>
+    <a href="#">שירות לקוחות</a>
+    <a href="#">מדיניות פרטיות</a>
+  </div>
+</footer>
+
+<script>
+  // Sticky header
+  window.addEventListener('scroll', () => {
+    document.querySelector('header').style.boxShadow =
+      window.scrollY > 10 ? '0 2px 18px rgba(0,0,0,0.1)' : '0 1px 12px rgba(0,0,0,0.06)';
+  });
+  // Plan selector
+  document.querySelectorAll('.plan-card').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.plan-card').forEach(p => p.classList.remove('active'));
+      c.classList.add('active');
+    });
+  });
+  // Add to cart feedback
+  document.querySelectorAll('.btn-add, .prod-add').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const orig = btn.textContent;
+      btn.textContent = '✓';
+      btn.style.background = '#1e6e3e';
+      const cnt = document.querySelector('.cart-count');
+      cnt.textContent = parseInt(cnt.textContent || 0) + 1;
+      setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1200);
+    });
+  });
+</script>
+</body>
+</html>
